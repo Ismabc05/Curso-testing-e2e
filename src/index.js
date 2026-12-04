@@ -10,9 +10,11 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json());
 
+// Configuración de CORS
 const whitelist = ['http://localhost:8080', 'https://myapp.co'];
 const options = {
   origin: (origin, callback) => {
+    // Verifica si el origen está en la lista blanca o si no hay origen (para solicitudes desde el mismo dominio)
     if (whitelist.includes(origin) || !origin) {
       callback(null, true);
     } else {
@@ -22,6 +24,7 @@ const options = {
 }
 app.use(cors(options));
 
+// Importa el archivo de autenticación para inicializar la configuración de Passport
 require('./utils/auth');
 
 app.get('/', (req, res) => {
