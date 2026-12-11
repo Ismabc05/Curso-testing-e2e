@@ -1,5 +1,6 @@
 const request = require('supertest');
 const createApp = require('../src/app');
+const { models } = require('../src/db/sequelize');
 
 describe('tests for /users path', () => {
   let app = null;
@@ -12,13 +13,20 @@ describe('tests for /users path', () => {
     api = request(app);
   });
 
-  describe('GET /users', () => {
-  })
+  describe('GET /users/{id}', () => {
+    test('should return a user', async () => {
+      const user = await models.User.findByPk('1');
+      const response = await api.get(`/api/v1/users/${user.id}`);
+      expect(response.statusCode).toBe(200);
+      expect(response.body.id).toBe(user.id);
+      expect(response.body.email).toBe(user.email);
+    });
+  });
 
   describe('POST /users', () => {
     test('should return a 201 created with valid data', async () => {
       const inputData = {
-        email: "ismael@gmail.com",
+        email: "maria@gmail.com",
         password: "validPassword123"
       }
       const { statusCode } = await api.post('/api/v1/users').send(inputData);
