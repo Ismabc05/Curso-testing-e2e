@@ -24,6 +24,4 @@ const config = {
   smtpPassword: process.env.SMTP_PASSWORD,
 }
 
-console.log('Environment:', config);
-
 module.exports = { config };
