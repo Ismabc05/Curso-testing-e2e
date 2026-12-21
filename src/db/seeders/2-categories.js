@@ -3,6 +3,9 @@ const { CATEGORY_TABLE } = require('./../models/category.model')
 
 module.exports = {
   up: async (queryInterface) => {
+    if(queryInterface.context) {
+      queryInterface = queryInterface.context
+    }
     return queryInterface.bulkInsert(CATEGORY_TABLE, [
       {
         name: 'Category 1',
@@ -17,6 +20,9 @@ module.exports = {
     ]);
   },
   down: (queryInterface) => {
+    if(queryInterface.context) {
+      queryInterface = queryInterface.context
+    }
     return queryInterface.bulkDelete(CATEGORY_TABLE, null, {});
   },
 };
