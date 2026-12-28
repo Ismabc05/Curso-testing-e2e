@@ -14,13 +14,14 @@
     "seed:all": "sequelize-cli db:seed:all",
     "seed:undo": "sequelize-cli db:undo:all",
     "e2e": "SET NODE_ENV=e2e&& jest --config ./jest-e2e.config.json --verbose --forceExit --runInBand",
-    "e2e:ci": "SET NODE_ENV=ci&& jest --config ./jest-e2e.config.json --verbose --forceExit --runInBand",
+    "e2e:ci": "cross-env NODE_ENV=ci jest --config ./jest-e2e.config.json --verbose --forceExit --runInBand",
     "e2e:coverage": "SET NODE_ENV=e2e&& jest --config ./jest-e2e.config.json --verbose --forceExit --coverage"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "cross-env": "^10.1.0",
     "eslint": "8.21.0",
     "eslint-config-prettier": "8.5.0",
     "eslint-plugin-prettier": "4.2.1",
