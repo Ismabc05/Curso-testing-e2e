@@ -14,7 +14,7 @@
     "seed:all": "sequelize-cli db:seed:all",
     "seed:undo": "sequelize-cli db:undo:all",
     "e2e": "SET NODE_ENV=e2e&& jest --config ./jest-e2e.config.json --verbose --forceExit --runInBand",
-    "e2e:c1": "SET NODE_ENV=c1&& jest --config ./jest-e2e.config.json --verbose --forceExit --runInBand",
+    "e2e:c1": "SET NODE_ENV=ci&& jest --config ./jest-e2e.config.json --verbose --forceExit --runInBand",
     "e2e:coverage": "SET NODE_ENV=e2e&& jest --config ./jest-e2e.config.json --verbose --forceExit --coverage"
   },
   "keywords": [],
